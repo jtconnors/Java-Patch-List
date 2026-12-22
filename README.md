@@ -6,7 +6,9 @@ Oracle Java LTS release history and OpenJDK JIRA patch counts, starting with JDK
 
 ## Refresh the workbook
 
-Run `sh refresh.sh` from this repository in a Codex workspace with Python 3 and the bundled spreadsheet runtime. The script uses today's release cutoff and writes `outputs/Java-Patch-List-YYYY-MM-DD.xlsx`.
+Use the [manual refresh workflow](Java-LTS-Patch-Workbook-Refresh-Workflow.md) in Codex to check for new Oracle LTS releases and validate the resulting workbook.
+
+To generate a workbook directly, run `sh refresh.sh` from this repository in a Codex workspace with Python 3 and the bundled spreadsheet runtime. The script uses today's release cutoff and writes `outputs/Java-Patch-List-YYYY-MM-DD.xlsx`.
 
 ```sh
 sh refresh.sh 2026-12-22
