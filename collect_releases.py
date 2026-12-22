@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 RELEASES = "https://ops.java/releases.json"
 TRACKER = "https://bugs.openjdk.org"
+EXCLUDED_RELEASES = {"8u511b32", "8u511b33"}
 JQL = (
     "project = JDK AND issuetype in standardIssueTypes() "
     "AND resolution in (Fixed, Delivered) "
@@ -65,7 +66,10 @@ def collect(cutoff):
     rows = feed["data"]["releases"]
     delivered = [r for r in rows if r["status"] == "DELIVERED" and date.fromisoformat(r["ga"]) <= cutoff]
     families = {r["family"] for r in delivered if r.get("lts") and r["family"] >= 8}
-    releases = [r for r in delivered if r["family"] in families and r.get("releaseNotes")]
+    releases = [
+        r for r in delivered
+        if r["family"] in families and r.get("releaseNotes") and r["version"] not in EXCLUDED_RELEASES
+    ]
     releases.sort(key=lambda r: (r["ga"], r["family"], r["order"], r["version"]))
     versions = [r["version"] for r in releases]
     if len(versions) != len(set(versions)) or (cutoff >= date(2014, 3, 18) and "8" not in versions):
